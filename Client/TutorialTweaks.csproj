@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <SptDir Condition="'$(SptDir)' == ''">E:\SPT 5.0</SptDir>
+    <BepInExDir>$(SptDir)\BepInEx</BepInExDir>
+
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>TutorialTweaks</AssemblyName>
+    <RootNamespace>TutorialTweaks.Client</RootNamespace>
+    <Version>1.0.0</Version>
+    <Company>Sage</Company>
+    <Product>Sage's Tutorial Tweaks</Product>
+
+    <DebugType>none</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+
+    <PluginDir>$(BepInExDir)\plugins\TutorialTweaks\</PluginDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <CoreAssembly Include="0Harmony;BepInEx.Core;BepInEx.Unity.IL2CPP;BepInEx.Unity.Common;Il2CppInterop.Runtime;Il2CppInterop.Common" />
+    <SptAssembly Include="SPTushonka.Common;SPTushonka.Reflection" />
+    <InteropAssembly Include="Assembly-CSharp;Il2Cppmscorlib;Il2CppSystem;Il2CppSystem.Core;Comfort;Comfort.Unity;Sirenix.Serialization;Unity.TextMeshPro;UnityEngine.CoreModule;UnityEngine.ImageConversionModule;UnityEngine.TextRenderingModule;UnityEngine.UI;UnityEngine.UIModule" />
+    <Reference Include="@(CoreAssembly->'$(BepInExDir)\core\%(Identity).dll')" Private="false" />
+    <Reference Include="@(SptAssembly->'$(BepInExDir)\plugins\sptushonka\%(Identity).dll')" Private="false" />
+    <Reference Include="@(InteropAssembly->'$(BepInExDir)\interop\%(Identity).dll')" Private="false" />
+    <EmbeddedResource Include="data\ui\*.png" LogicalName="TutorialTweaks.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <Target Name="DeployToSPT" AfterTargets="Build"
+          Condition="'$(DeployToSPT)' == 'true' AND Exists('$(BepInExDir)\plugins')">
+    <MakeDir Directories="$(PluginDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PluginDir)" />
+    <Message Importance="high" Text="TutorialTweaks -> $(PluginDir)" />
+  </Target>
+
+</Project>

@@ -1,0 +1,6 @@
+.vs/
+.vsconfig
+bin/
+obj/
+*.user
+release/
